@@ -309,6 +309,15 @@ class ConfWriter:
             ConfWriter.custom_jinja2_enrichment_filter
         )
         j2_env.filters["escapeNewlines"] = ConfWriter.escapeNewlines
+
+        # Write JSON without whitespace after "," and ":", as Content Management in
+        # Enterprise Security does. Otherwise, saving a search there without any
+        # changes still creates local copies of its JSON parameters, which hide
+        # later updates to the defaults.
+        j2_env.policies["json.dumps_kwargs"] = {
+            **j2_env.policies["json.dumps_kwargs"],
+            "separators": (",", ":"),
+        }
         return j2_env
 
     @staticmethod

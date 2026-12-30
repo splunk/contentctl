@@ -1,6 +1,6 @@
 import pathlib
 import uuid
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 import questionary
@@ -78,7 +78,7 @@ class NewContent:
             "name": answers["detection_name"],
             "id": str(uuid.uuid4()),
             "version": 1,
-            "date": datetime.today().strftime("%Y-%m-%d"),
+            "date": datetime.now(UTC).strftime("%Y-%m-%d"),
             "author": answers["detection_author"],
             "status": "production",  # start everything as production since that's what we INTEND the content to become
             "type": answers["detection_type"],
@@ -141,7 +141,7 @@ class NewContent:
         answers["id"] = str(uuid.uuid4())
         answers["version"] = 1
         answers["status"] = "production"
-        answers["date"] = datetime.today().strftime("%Y-%m-%d")
+        answers["date"] = datetime.now(UTC).strftime("%Y-%m-%d")
         answers["author"] = answers["story_author"]
         del answers["story_author"]
         answers["description"] = "UPDATE_DESCRIPTION"

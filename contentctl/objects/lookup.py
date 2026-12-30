@@ -336,7 +336,9 @@ class RuntimeCSV(CSVLookup):
     )
     # Since these are defined at runtime, they always have
     # a date of today
-    date: datetime.date = Field(default=datetime.date.today())
+    date: datetime.date = Field(
+        default_factory=lambda: datetime.datetime.now(datetime.UTC).date()
+    )
 
     @model_validator(mode="after")
     def ensure_lookup_file_exists(self) -> Self:

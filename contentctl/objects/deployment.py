@@ -62,7 +62,7 @@ class Deployment(SecurityContentObject):
                 {
                     "name": f"{detection_name} - Inline Deployment",
                     "id": uuid.uuid4(),
-                    "date": datetime.date.today(),
+                    "date": datetime.datetime.now(datetime.UTC).date(),
                     "description": "Inline deployment created at runtime.",
                     "author": "contentctl tool",
                 }
